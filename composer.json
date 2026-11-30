@@ -1,0 +1,6 @@
+{
+  "name": "jvogtuw/shibboleth",
+  "description": "Shibboleth authentication for Drupal",
+  "type": "drupal-custom-module",
+  "require": {}
+}
