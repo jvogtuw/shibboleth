@@ -165,7 +165,7 @@ class ShibbolethPathRule extends ConfigEntityBase implements ShibbolethPathRuleI
    * {@inheritdoc}
    */
   public function getCriteriaType(): ?string {
-    if (in_array($this->criteria_type, ['group', 'affiliation'])) {
+    if (in_array($this->criteria_type, ['groups', 'affiliation'])) {
       return $this->criteria_type;
     }
     return NULL;

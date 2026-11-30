@@ -138,7 +138,6 @@ class ShibbolethPathMiddleware implements HttpKernelInterface {
         if ($rule->getCriteriaType() == 'groups') {
           if (array_intersect($shib_groups, $rule->getCriteria())) {
             return TRUE;
-
           }
         }
         elseif ($rule->getCriteriaType() == 'affiliation') {
