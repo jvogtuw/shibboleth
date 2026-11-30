@@ -3,6 +3,6 @@ type: module
 description: Shibboleth authentication
 package: Authentication
 core_version_requirement: ^10
-version: 2.0.0-dev1
+version: 2.0.0
 
 configure: shibboleth.settings

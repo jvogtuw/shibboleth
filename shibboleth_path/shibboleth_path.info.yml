@@ -3,7 +3,7 @@ type: module
 description: Restrict access to paths without requiring Drupal authentication.
 package: Authentication
 core_version_requirement: ^10
-version: 2.0.0-dev1
+version: 2.0.0
 
 configure: entity.shibboleth_path_rule.collection
 
