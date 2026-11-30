@@ -117,15 +117,24 @@ class ShibbolethPathMiddleware implements HttpKernelInterface {
   }
 
   /**
+   * Checks whether the current Shibboleth session satisfies the rules'
+   * group/affiliation criteria, if any are present.
+   *
    * @param ShibbolethPathRule[] $rules
+   *   The rules to check against.
    *
    * @return bool
+   *   Returns TRUE if the current Shibboleth session satisfies the rules'
+   *   group/affiliation criteria or if there are no criteria defined. Returns
+   *   FALSE otherwise.
    */
   private function sessionMeetsPathCriteria(array $rules): bool {
     $shib_groups = $this->shibbolethAuthManager->getGroups();
     $shib_affiliations = $this->shibbolethAuthManager->getAffiliation();
+    $has_criteria = FALSE;
     foreach ($rules as $rule) {
       if (!empty($rule->getCriteria())) {
+        $has_criteria = TRUE;
         if ($rule->getCriteriaType() == 'groups') {
           if (array_intersect($shib_groups, $rule->getCriteria())) {
             return TRUE;
@@ -139,6 +148,10 @@ class ShibbolethPathMiddleware implements HttpKernelInterface {
         }
       }
     }
-    return TRUE;
+    // If no rule in the set defined any criteria, there's nothing further to
+    // check beyond "has an active Shibboleth session" (already verified by
+    // the caller), so access is allowed. Otherwise, at least one rule
+    // required criteria and none were satisfied, so access is denied.
+    return !$has_criteria;
   }
 }
